@@ -7,24 +7,40 @@ import static org.junit.Assert.assertTrue;
 import org.junit.Test;
 
 public class CardStackTest {
+    private final CardStack stack = new CardStack();
+    private final float[] f = new float[13];
+
     @Test public void goingBackSinksTheOldCardAndBringsTheNewOneDown() {
-        float[] f = new float[8];
-        new CardStack().frame(0.1f, true, f);
+        stack.frame(0, 0.1f, true, f);
         assertTrue(f[1] > 0f);
-        assertTrue(f[5] < 0f);
+        assertTrue(f[7] < 0f);
     }
 
-    @Test public void startsOnTheOldCardAndEndsOnTheNewOne() {
-        float[] f = new float[8];
-        CardStack stack = new CardStack();
-        assertTrue(stack.frame(0f, false, f));
-        assertEquals(1f, f[0], 0.001f);
-        assertEquals(1f, f[2], 0.001f);
-        assertEquals(0f, f[6], 0.001f);
-        assertFalse(stack.frame(0.6f, false, f));
-        assertEquals(0f, f[2], 0.001f);
-        assertEquals(1f, f[4], 0.01f);
-        assertEquals(0f, f[5], 0.01f);
-        assertEquals(0f, f[7], 0.001f);
+    @Test public void theDeckFlicksLeftAndReturnsFromTheLeftOnTop() {
+        stack.frame(1, 0.1f, false, f);
+        assertTrue(f[4] < 0f);
+        assertTrue(f[12] > 0.5f);
+        stack.frame(1, 0.05f, true, f);
+        assertTrue(f[10] < 0f);
+        assertTrue(f[12] < 0.5f);
+    }
+
+    @Test public void everyStyleStartsOnTheOldCardAndEndsOnTheNewOne() {
+        for (int style = 0; style < 2; style++) {
+            for (boolean back : new boolean[] {false, true}) {
+                assertTrue(stack.frame(style, 0f, back, f));
+                assertEquals(1f, f[0], 0.001f);
+                assertEquals(1f, f[2], 0.001f);
+                assertEquals(0f, f[4], 0.001f);
+                assertFalse(stack.frame(style, 0.6f, back, f));
+                assertEquals(0f, f[2], 0.001f);
+                assertEquals(1f, f[6], 0.01f);
+                assertEquals(0f, f[7], 0.01f);
+                assertEquals(1f, f[8], 0.001f);
+                assertEquals(0f, f[9], 0.001f);
+                assertEquals(0f, f[10], 0.02f);
+                assertEquals(0f, f[11], 0.2f);
+            }
+        }
     }
 }

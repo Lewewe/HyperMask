@@ -8,6 +8,9 @@ import com.os4.musiccover.maskapi.MaskEngine;
  * The outgoing card shrinks away to the top and fades; the incoming one rises out of the media
  * player, growing, and lands with a small bounce. Going back a track it runs the other way round: the
  * outgoing card sinks into the player and the incoming one comes down from the top.
+ *
+ * <p>The card deck is the other style: the old card is flicked off to the left, tilting, and the one
+ * under it comes forward. Going back, the card flies in again from the left and lands on top.
  */
 public final class CardStack implements MaskEngine {
     private static final double OMEGA = 14.0;
@@ -16,9 +19,14 @@ public final class CardStack implements MaskEngine {
     private static final float SETTLED_S = 0.55f;
 
     @Override
-    public boolean frame(float seconds, boolean back, float[] out) {
+    public boolean frame(int style, float seconds, boolean back, float[] out) {
         float t = Math.max(0f, seconds);
         float p = spring(t);
+        if (style == 1) {
+            deck(t, p, back, out);
+            return t < SETTLED_S;
+        }
+        out[12] = back ? 1f : 0f;
         float fadeOut = 1f - clamp((t - 0.12f) / 0.1f);
         float blurOut = 12f * clamp(t / 0.1f);
         float fadeIn = clamp(t / 0.1f);
@@ -29,17 +37,34 @@ public final class CardStack implements MaskEngine {
             float low = 1f - 0.8f * Math.min(1f, p);
             float top = 0.48f + 0.52f * p;
             put(out, 0, low, 1f - low, fadeOut, blurOut);
-            put(out, 4, top, -(1f - top) / 2f, fadeIn, blurIn);
+            put(out, 6, top, -(1f - top) / 2f, fadeIn, blurIn);
         } else {
             float top = 1f - 0.52f * Math.min(1f, p);
             float low = 0.2f + 0.8f * p;
             put(out, 0, top, -(1f - top) / 2f, fadeOut, blurOut);
-            put(out, 4, low, 1f - low, fadeIn, blurIn);
+            put(out, 6, low, 1f - low, fadeIn, blurIn);
         }
         return t < SETTLED_S;
     }
 
+    private static void deck(float t, float p, boolean back, float[] out) {
+        // How far the flicked card is from the deck: 0 on it, 1 gone.
+        float away = back ? 1f - p : 1f - (float) Math.pow(1f - clamp(t / 0.36f), 3);
+        float under = 1f - 0.14f * (back ? clamp(p) : 1f - clamp(p));
+        out[12] = back ? 0f : 1f;
+        int top = back ? 6 : 0, bottom = back ? 0 : 6;
+        float topAlpha = back ? clamp(t / 0.1f) : 1f - clamp((t - 0.22f) / 0.14f);
+        put(out, top, 1f, 0f, topAlpha, 0f);
+        out[top + 4] = -1.3f * away;
+        out[top + 5] = -14f * away;
+        put(out, bottom, under, (1f - under) * 0.45f,
+                back ? 1f - clamp((t - 0.3f) / 0.15f) : 1f,
+                4f * (back ? clamp(t / 0.25f) : 1f - clamp(t / 0.3f)));
+    }
+
     private static void put(float[] out, int i, float scale, float down, float alpha, float blur) {
+        out[i + 4] = 0f;
+        out[i + 5] = 0f;
         out[i] = scale;
         out[i + 1] = down;
         out[i + 2] = alpha;
