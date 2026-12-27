@@ -1,25 +1,58 @@
-# HyperMask
+<p align="center"><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a></p>
 
-An extension of [HyperMusicCover-Enhanced](https://github.com/Lewewe/HyperMusicCover-Enhanced) that gives the big cover art new track changes, in alpha.
+<div align="center">
+  <img src="docs/images/app-icon.png" alt="HyperMask app icon" width="128" height="128" />
+  <h1>HyperMask</h1>
+  <p><strong>A new track change for the big cover art</strong></p>
+  <p>
+    <a href="https://github.com/Lewewe/HyperMask/releases"><img alt="Download" src="https://img.shields.io/github/v/release/Lewewe/HyperMask?include_prereleases&amp;style=flat-square&amp;label=Download&amp;color=f38caf" /></a>
+    <a href="https://t.me/HyperMusicCoverEnhanced"><img alt="Official Telegram group" src="https://img.shields.io/badge/Telegram-Official_group-26A5E4?style=flat-square&amp;logo=telegram" /></a>
+    <a href="https://t.me/HyperMusicCoverEnhancedChannel"><img alt="Official Telegram channel" src="https://img.shields.io/badge/Telegram-Official_channel-26A5E4?style=flat-square&amp;logo=telegram" /></a>
+    <a href="LICENSE"><img alt="License AGPL-3.0" src="https://img.shields.io/badge/License-AGPL--3.0-ffaaa3?style=flat-square" /></a>
+    <a href="https://github.com/Lewewe/HyperMask"><img src="https://img.shields.io/github/stars/Lewewe/HyperMask?style=for-the-badge&logo=github&label=Star&color=yellow" alt="Star on GitHub"></a>
+  </p>
+</div>
 
-- **ColorOS**: inspired by the ColorOS 16 trailer, the old cover lifts away and the new one rises from behind the media player
-- **Card deck**: the old cover is flicked off to the left and the next one comes forward, just like a deck of cards
+> [!IMPORTANT]
+> HyperMask is an extension of **[HyperMusicCover-Enhanced](https://github.com/Lewewe/HyperMusicCover-Enhanced)**. It's in alpha.
 
-Going back a track plays it the other way round.
+Inspired by the ColorOS 16 trailer, HyperMask gives the big cover art a track change of its own, adding a sense of vitality every time the music moves on.
 
-Install the APK, then choose the animation in HMC-E, under Extensions.
-Needs a HyperMusicCover-Enhanced build newer than 1.2.0.
+## Features
 
----
+| | |
+| --- | --- |
+| 🎞️ **ColorOS** | The old cover lifts away and the new one rises from behind the media player, landing with a small bounce |
+| 🃏 **Card deck** | The old cover is flicked off to the left and the next one comes forward, just like a deck of cards |
+| ↩️ **Both ways** | Go back a track and the animation plays the other way round |
+| ⚡ **No restart** | Install or update HyperMask and HMC-E picks it up on the next track change |
 
-## 简体中文
+## Requirements
 
-[HyperMusicCover-Enhanced](https://github.com/Lewewe/HyperMusicCover-Enhanced) 的扩展，为大封面带来新的切歌动画，目前为 Alpha。
+- HyperMusicCover-Enhanced newer than v1.2.0, signed with the same key
+- HyperOS with root and LSPosed, as HMC-E needs
+- Android 15 or newer
 
-- **ColorOS**：灵感来自 ColorOS 16 预告片，旧封面向上收起，新封面从媒体播放器后方升起
-- **卡牌**：旧封面向左甩出，下一张随之向前，就像一叠卡牌
+## Install
 
-切回上一首时动画反向播放。
+1. Install the HyperMask APK from [Releases](https://github.com/Lewewe/HyperMask/releases).
+2. Open HyperMusicCover-Enhanced's **Extensions** tab and find the HyperMask card. You can also download the APK right from it.
+3. Open HyperMask's **Settings**, turn it on and pick the animation you want.
 
-安装 APK 后，在 HMC-E 的「扩展」页中选择动画。
-需要高于 1.2.0 版本的 HyperMusicCover-Enhanced。
+HyperMask has no scope of its own in LSPosed: HMC-E loads it inside System UI, and only when it's signed like HMC-E. A build signed with your own key won't load.
+
+To build it yourself:
+
+```sh
+./gradlew assembleRelease
+```
+
+## Status
+
+Alpha, tried on the Xiaomi 17 Pro. Not tested yet on the always-on display or the Xiaomi MIX Flip series.
+
+## Credits
+
+- [Lewewe](https://github.com/Lewewe): development
+
+Support development: [Ko-fi](https://ko-fi.com/yzc26623) (international) · [Afdian](https://afdian.com/a/yzc26623) (mainland China) · License: [AGPL-3.0](LICENSE)

@@ -5,16 +5,27 @@
   <h1>HyperMask</h1>
   <p><strong>为大封面带来新的切歌动画</strong></p>
   <p>
+    <a href="https://github.com/Lewewe/HyperMask/releases"><img alt="Download" src="https://img.shields.io/github/v/release/Lewewe/HyperMask?include_prereleases&amp;style=flat-square&amp;label=Download&amp;color=f38caf" /></a>
     <a href="https://t.me/HyperMusicCoverEnhanced"><img alt="官方 Telegram 群组" src="https://img.shields.io/badge/Telegram-Official_group-26A5E4?style=flat-square&amp;logo=telegram" /></a>
     <a href="https://t.me/HyperMusicCoverEnhancedChannel"><img alt="官方 Telegram 频道" src="https://img.shields.io/badge/Telegram-Official_channel-26A5E4?style=flat-square&amp;logo=telegram" /></a>
     <a href="LICENSE"><img alt="License AGPL-3.0" src="https://img.shields.io/badge/License-AGPL--3.0-ffaaa3?style=flat-square" /></a>
+    <a href="https://github.com/Lewewe/HyperMask"><img src="https://img.shields.io/github/stars/Lewewe/HyperMask?style=for-the-badge&logo=github&label=Star&color=yellow" alt="在 GitHub 上 Star"></a>
   </p>
 </div>
 
 > [!IMPORTANT]
 > HyperMask 是 **[HyperMusicCover-Enhanced](https://github.com/Lewewe/HyperMusicCover-Enhanced)** 的扩展，目前处于 Alpha 阶段。
 
-切歌时，旧封面向上缩小淡出，新封面从媒体播放器后方升起，并带着轻微回弹落位。切回上一首时，动画方向相反。
+灵感来自 ColorOS 16 预告片，HyperMask 让大封面拥有专属的切歌动画，每一次换歌都更有生气。
+
+## 功能
+
+| | |
+| --- | --- |
+| 🎞️ **ColorOS** | 旧封面向上收起，新封面从媒体播放器后方升起，带着轻微回弹落位 |
+| 🃏 **卡牌** | 旧封面向左甩出，下一张随之向前，就像一叠卡牌 |
+| ↩️ **双向** | 切回上一首时动画反向播放 |
+| ⚡ **无需重启** | 安装或更新 HyperMask 后，下一次切歌即由 HMC-E 加载 |
 
 ## 使用要求
 
@@ -25,8 +36,8 @@
 ## 安装
 
 1. 安装 HyperMask APK([Releases](https://github.com/Lewewe/HyperMask/releases))。
-2. 打开 HyperMusicCover-Enhanced 的**扩展**页面。安装后才会显示 HyperMask 卡片。
-3. 开启 **HyperMask**。
+2. 打开 HyperMusicCover-Enhanced 的**扩展**页面。找到 HyperMask 卡片，也可以直接在卡片上下载 APK。
+3. 打开 HyperMask 的**设置**，开启后选择你想要的动画。
 
 HyperMask 在 LSPosed 中没有自己的作用域：它由 HMC-E 加载到系统界面中，且仅在签名与 HMC-E 一致时加载。使用你自己的密钥编译的版本无法加载。
 
