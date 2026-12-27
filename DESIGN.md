@@ -1,7 +1,7 @@
 # HyperMask
 
 HMC-E extension: new track-change animations and styles for the big cover art.
-Status: design only, waiting for the maintainer to pick the first effect.
+Status: the card-stack effect (2 below) is built; the rest of this page is the original design.
 
 ## What HMC-E offers today
 - In-process code: `AliveExtension` loads the HyperStanza APK into SystemUI (DexClassLoader, pinned signer). Its interfaces (`aliveapi/`) are lyrics only.
