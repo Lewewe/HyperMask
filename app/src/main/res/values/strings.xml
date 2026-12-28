@@ -8,4 +8,7 @@
         <item>Focus</item>
         <item>Drop</item>
     </string-array>
+    <string name="hypermask_summary">A new track change for the big cover art</string>
+    <string name="hypermask_style_title">Track change animation</string>
+    <string name="hypermask_group_effects">Effects</string>
 </resources>

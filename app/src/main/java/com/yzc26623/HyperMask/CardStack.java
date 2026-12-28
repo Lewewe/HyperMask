@@ -2,7 +2,13 @@
 // Copyright (C) 2026 Lewewe (HyperMask)
 package com.yzc26623.HyperMask;
 
+import android.content.Context;
+import android.os.Bundle;
+
 import com.os4.musiccover.maskapi.MaskEngine;
+
+import java.util.ArrayList;
+import java.util.Arrays;
 
 /**
  * The outgoing card shrinks away to the top and fades; the incoming one rises out of the media
@@ -17,6 +23,30 @@ public final class CardStack implements MaskEngine {
     private static final double ZETA = 0.7;
     /** By now the spring is within half a percent of rest. */
     private static final float SETTLED_S = 0.55f;
+
+    @Override
+    public Bundle schema(Context own) {
+        Bundle on = item("switch", "on", "HyperMask");
+        on.putString("summary", own.getString(R.string.hypermask_summary));
+        Bundle style = item("choice", "style", own.getString(R.string.hypermask_style_title));
+        style.putStringArrayList("choices",
+                new ArrayList<>(Arrays.asList(own.getResources().getStringArray(R.array.mask_styles))));
+        style.putString("requires", "on");
+        Bundle group = new Bundle();
+        group.putString("title", own.getString(R.string.hypermask_group_effects));
+        group.putParcelableArrayList("items", new ArrayList<>(Arrays.asList(on, style)));
+        Bundle schema = new Bundle();
+        schema.putParcelableArrayList("groups", new ArrayList<>(Arrays.asList(group)));
+        return schema;
+    }
+
+    private static Bundle item(String type, String key, String title) {
+        Bundle b = new Bundle();
+        b.putString("type", type);
+        b.putString("key", key);
+        b.putString("title", title);
+        return b;
+    }
 
     @Override
     public boolean frame(int style, float seconds, boolean back, float[] out) {

@@ -7,4 +7,7 @@
         <item>Lấy nét</item>
         <item>Thả rơi</item>
     </string-array>
+    <string name="hypermask_summary">Hiệu ứng chuyển bài mới cho ảnh bìa lớn</string>
+    <string name="hypermask_style_title">Hoạt ảnh chuyển bài</string>
+    <string name="hypermask_group_effects">Hiệu ứng</string>
 </resources>
