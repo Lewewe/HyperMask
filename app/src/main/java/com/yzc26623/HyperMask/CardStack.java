@@ -26,6 +26,18 @@ public final class CardStack implements MaskEngine {
             deck(t, p, back, out);
             return t < SETTLED_S;
         }
+        if (style == 2) {
+            carousel(t, p, back, out);
+            return t < SETTLED_S;
+        }
+        if (style == 3) {
+            focus(t, back, out);
+            return t < SETTLED_S;
+        }
+        if (style == 4) {
+            drop(t, p, back, out);
+            return t < SETTLED_S;
+        }
         out[12] = back ? 1f : 0f;
         float fadeOut = 1f - clamp((t - 0.12f) / 0.1f);
         float blurOut = 12f * clamp(t / 0.1f);
@@ -60,6 +72,39 @@ public final class CardStack implements MaskEngine {
         put(out, bottom, under, (1f - under) * 0.45f,
                 back ? 1f - clamp((t - 0.3f) / 0.15f) : 1f,
                 4f * (back ? clamp(t / 0.25f) : 1f - clamp(t / 0.3f)));
+    }
+
+    /** Both cards ride a turntable: the old one off to one side, the new one in from the other. */
+    private static void carousel(float t, float p, boolean back, float[] out) {
+        float side = back ? -1f : 1f;
+        float q = clamp(p);
+        out[12] = 0f;
+        put(out, 0, 1f - 0.35f * q, 0f, 1f - clamp((t - 0.08f) / 0.14f), 0f);
+        out[4] = -0.9f * side * q;
+        out[5] = -8f * side * q;
+        put(out, 6, 0.65f + 0.35f * p, 0f, clamp(t / 0.1f), 0f);
+        out[10] = 0.9f * side * (1f - p);
+        out[11] = 8f * side * (1f - p);
+    }
+
+    /** The old card goes out of focus as the new one comes into it, barely moving. */
+    private static void focus(float t, boolean back, float[] out) {
+        float way = back ? -1f : 1f;
+        float in = 1f - (float) Math.pow(1f - clamp(t / 0.45f), 3);
+        out[12] = 1f;
+        put(out, 0, 1f + 0.1f * way * clamp(t / 0.3f), 0f, 1f - clamp((t - 0.08f) / 0.2f),
+                20f * clamp(t / 0.2f));
+        put(out, 6, 1f - 0.08f * way * (1f - in), 0f, 1f, 20f * (1f - clamp(t / 0.4f)));
+    }
+
+    /** The old card tips over and falls; the new one drops into its place and bounces. */
+    private static void drop(float t, float p, boolean back, float[] out) {
+        float way = back ? -1f : 1f;
+        float fall = clamp(t / 0.32f) * clamp(t / 0.32f);
+        out[12] = 1f;
+        put(out, 0, 1f, 1.1f * way * fall, 1f - clamp((t - 0.2f) / 0.12f), 0f);
+        out[5] = 14f * way * fall;
+        put(out, 6, 1f, -0.9f * way * (1f - p), clamp(t / 0.12f), 0f);
     }
 
     private static void put(float[] out, int i, float scale, float down, float alpha, float blur) {

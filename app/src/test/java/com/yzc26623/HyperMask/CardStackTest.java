@@ -26,7 +26,7 @@ public class CardStackTest {
     }
 
     @Test public void everyStyleStartsOnTheOldCardAndEndsOnTheNewOne() {
-        for (int style = 0; style < 2; style++) {
+        for (int style = 0; style < 5; style++) {
             for (boolean back : new boolean[] {false, true}) {
                 assertTrue(stack.frame(style, 0f, back, f));
                 assertEquals(1f, f[0], 0.001f);
@@ -42,5 +42,16 @@ public class CardStackTest {
                 assertEquals(0f, f[11], 0.2f);
             }
         }
+    }
+
+    @Test public void theNewStylesMoveTheirOwnWay() {
+        stack.frame(2, 0.1f, false, f);
+        assertTrue(f[4] < 0f && f[10] > 0f);
+        stack.frame(2, 0.1f, true, f);
+        assertTrue(f[4] > 0f && f[10] < 0f);
+        stack.frame(3, 0.1f, false, f);
+        assertTrue(f[3] > 0f && f[9] > 0f && f[4] == 0f);
+        stack.frame(4, 0.1f, false, f);
+        assertTrue(f[1] > 0f && f[7] < 0f);
     }
 }

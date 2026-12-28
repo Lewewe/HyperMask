@@ -24,6 +24,9 @@ Inspired by the ColorOS 16 trailer, HyperMask gives the big cover art a track ch
 | --- | --- |
 | 🎞️ **ColorOS** | The old cover lifts away and the new one rises from behind the media player, landing with a small bounce |
 | 🃏 **Card deck** | The old cover is flicked off to the left and the next one comes forward, just like a deck of cards |
+| 🎠 **Carousel** | The old cover slides off to one side and the new one swings in from the other |
+| 🔍 **Focus** | The old cover goes out of focus as the new one comes into it, barely moving |
+| 💧 **Drop** | The old cover tips over and falls, and the new one drops into its place with a bounce |
 | ↩️ **Both ways** | Go back a track and the animation plays the other way round |
 | ⚡ **No restart** | Install or update HyperMask and HMC-E picks it up on the next track change |
 
