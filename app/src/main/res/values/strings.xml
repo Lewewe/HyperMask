@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- HMC-E reads this to fill its picker; the order is CardStack's style number. -->
+    <string-array name="mask_styles">
+        <item>ColorOS</item>
+        <item>Card deck</item>
+        <item>Carousel</item>
+        <item>Focus</item>
+        <item>Drop</item>
+    </string-array>
+</resources>

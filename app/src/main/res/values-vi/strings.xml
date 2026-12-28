@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="mask_styles">
+        <item>ColorOS</item>
+        <item>Xấp thẻ</item>
+        <item>Băng chuyền</item>
+        <item>Lấy nét</item>
+        <item>Thả rơi</item>
+    </string-array>
+</resources>

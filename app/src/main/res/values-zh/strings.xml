@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="mask_styles">
+        <item>ColorOS</item>
+        <item>卡牌</item>
+        <item>轮播</item>
+        <item>对焦</item>
+        <item>坠落</item>
+    </string-array>
+</resources>
