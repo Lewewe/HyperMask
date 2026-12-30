@@ -20,8 +20,8 @@ android {
         applicationId = "com.yzc26623.HyperMask"
         minSdk = 35
         targetSdk = 37
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.2.1"
     }
     signingConfigs {
         if (releaseStorePath != null) {
