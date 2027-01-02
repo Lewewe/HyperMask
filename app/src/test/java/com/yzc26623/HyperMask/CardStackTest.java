@@ -54,4 +54,21 @@ public class CardStackTest {
         stack.frame(4, 0.1f, false, f);
         assertTrue(f[1] > 0f && f[7] < 0f);
     }
+
+    @Test public void pixelEndsInsideTheHostsCeiling() {
+        assertTrue(stack.custom(CardStack.PIXEL));
+        for (int style = 0; style < CardStack.PIXEL; style++) assertFalse(stack.custom(style));
+        for (boolean back : new boolean[] {false, true}) {
+            assertTrue(stack.frame(CardStack.PIXEL, 0f, back, f));
+            assertFalse(stack.frame(CardStack.PIXEL, 0.9f, back, f));
+        }
+    }
+
+    @Test public void eachBlockOfTheNewCardArrivesOnceAndStays() {
+        for (int i = 0; i < CardStack.GRID * CardStack.GRID; i++) {
+            assertFalse(CardStack.swapped(i, 0f));
+            assertTrue(CardStack.swapped(i, 1f));
+            if (CardStack.swapped(i, 0.4f)) assertTrue(CardStack.swapped(i, 0.6f));
+        }
+    }
 }

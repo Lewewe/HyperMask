@@ -3,6 +3,11 @@
 package com.yzc26623.HyperMask;
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import java.util.Random;
+import java.util.function.BiConsumer;
 import android.os.Bundle;
 
 import com.os4.musiccover.maskapi.MaskEngine;
@@ -29,8 +34,13 @@ public final class CardStack implements MaskEngine {
         Bundle on = item("switch", "on", "HyperMask");
         on.putString("summary", own.getString(R.string.hypermask_summary));
         Bundle style = item("choice", "style", own.getString(R.string.hypermask_style_title));
-        style.putStringArrayList("choices",
-                new ArrayList<>(Arrays.asList(own.getResources().getStringArray(R.array.mask_styles))));
+        ArrayList<String> choices = new ArrayList<>(Arrays.asList(own.getResources().getStringArray(R.array.mask_styles)));
+        try {
+            // The parent class loader supplies the host API. Older hosts only draw rigid cards.
+            MaskEngine.class.getMethod("custom", int.class);
+            choices.addAll(Arrays.asList(own.getResources().getStringArray(R.array.mask_canvas_styles)));
+        } catch (NoSuchMethodException ignored) {}
+        style.putStringArrayList("choices", choices);
         style.putString("requires", "on");
         Bundle group = new Bundle();
         group.putString("title", own.getString(R.string.hypermask_group_effects));
@@ -48,9 +58,63 @@ public final class CardStack implements MaskEngine {
         return b;
     }
 
+    static final int PIXEL = 5, GRID = 14;
+    private static final float PIXEL_SECONDS = 0.72f;
+    /** Fixed, so a block never flickers from one frame to the next. */
+    private static final int[] RANK = shuffled(GRID * GRID);
+    private Path blocks;
+
+    @Override public boolean custom(int style) {
+        return style == PIXEL;
+    }
+
+    /** The old card whole, then the new one over it in the blocks that have already changed. */
+    @Override public void draw(int style, float seconds, boolean back, Canvas canvas, RectF bounds,
+                               BiConsumer<Canvas, Boolean> paintCard) {
+        // Going back runs the same change backwards, with the two cards swapped.
+        float p = clamp(seconds / PIXEL_SECONDS), t = back ? 1f - p : p;
+        if (blocks == null) blocks = new Path();
+        blocks.rewind();
+        float w = bounds.width() / GRID, h = bounds.height() / GRID;
+        for (int i = 0; i < RANK.length; i++) {
+            if (!swapped(i, t)) continue;
+            float x = bounds.left + (i % GRID) * w, y = bounds.top + (i / GRID) * h;
+            blocks.addRect(x, y, x + w + 0.5f, y + h + 0.5f, Path.Direction.CW);
+        }
+        paintCard.accept(canvas, back);
+        if (blocks.isEmpty()) return;
+        int save = canvas.save();
+        canvas.clipPath(blocks);
+        paintCard.accept(canvas, !back);
+        canvas.restoreToCount(save);
+    }
+
+    static boolean swapped(int block, float t) {
+        return RANK[block] < Math.round(t * RANK.length);
+    }
+
+    private static int[] shuffled(int n) {
+        int[] a = new int[n];
+        for (int i = 0; i < n; i++) a[i] = i;
+        Random random = new Random(14);
+        for (int i = n - 1; i > 0; i--) {
+            int j = random.nextInt(i + 1), swap = a[i];
+            a[i] = a[j];
+            a[j] = swap;
+        }
+        return a;
+    }
+
     @Override
     public boolean frame(int style, float seconds, boolean back, float[] out) {
         float t = Math.max(0f, seconds);
+        if (custom(style)) {
+            boolean active = t < PIXEL_SECONDS;
+            put(out, 0, 1f, 0f, active ? 1f : 0f, 0f);
+            put(out, 6, 1f, 0f, 1f, 0f);
+            out[12] = 1f;
+            return active;
+        }
         float p = spring(t);
         if (style == 1) {
             deck(t, p, back, out);

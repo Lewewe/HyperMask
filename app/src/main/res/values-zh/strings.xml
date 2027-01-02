@@ -7,6 +7,9 @@
         <item>对焦</item>
         <item>坠落</item>
     </string-array>
+    <string-array name="mask_canvas_styles">
+        <item>像素</item>
+    </string-array>
     <string name="hypermask_summary">为大封面提供全新的切歌动画</string>
     <string name="hypermask_style_title">切歌动画</string>
     <string name="hypermask_group_effects">效果</string>
