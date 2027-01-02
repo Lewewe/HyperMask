@@ -32,7 +32,7 @@
 
 ## 使用要求
 
-- 版本高于 v1.2.0、且使用相同密钥签名的 HyperMusicCover-Enhanced
+- 版本高于 v1.2.0、且使用相同密钥签名的 HyperMusicCover-Enhanced（小米 MIX Flip 外屏需要高于 v1.2.1）
 - 与 HMC-E 相同：HyperOS、root 和 LSPosed
 - Android 15 或更高版本
 
@@ -52,7 +52,7 @@ HyperMask 在 LSPosed 中没有自己的作用域：它由 HMC-E 加载到系统
 
 ## 状态
 
-Alpha 阶段，已在小米 17 Pro 上试用。尚未在息屏显示和小米 MIX Flip 系列上测试。
+Alpha 阶段，已在小米 17 Pro 和小米 MIX Flip 外屏上试用。尚未在息屏显示上测试。
 
 ## 致谢
 

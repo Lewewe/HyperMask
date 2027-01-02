@@ -32,7 +32,7 @@ Inspired by the ColorOS 16 trailer, HyperMask gives the big cover art a track ch
 
 ## Requirements
 
-- HyperMusicCover-Enhanced newer than v1.2.0, signed with the same key
+- HyperMusicCover-Enhanced newer than v1.2.0, signed with the same key (newer than v1.2.1 for the Xiaomi MIX Flip outer screen)
 - HyperOS with root and LSPosed, as HMC-E needs
 - Android 15 or newer
 
@@ -52,7 +52,7 @@ To build it yourself:
 
 ## Status
 
-Alpha, tried on the Xiaomi 17 Pro. Not tested yet on the always-on display or the Xiaomi MIX Flip series.
+Alpha, tried on the Xiaomi 17 Pro and the Xiaomi MIX Flip's outer screen. Not tested on the always-on display yet.
 
 ## Credits
 
